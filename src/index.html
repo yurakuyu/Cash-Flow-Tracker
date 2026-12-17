@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cash Flow Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#6b7380;--line:#e3e6ea;--in:#12805c;--out:#c53030;--accent:#2f5bea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1e24;--text:#e8eaed;--muted:#99a1ad;--line:#2b313a;--in:#3ecf9a;--out:#ff7b7b;--accent:#6f93ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 12px}
+h2{font-size:15px;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel{margin-top:12px}
+.card small{color:var(--muted);display:block;font-size:12px}
+.card b{font-size:15px;display:block;margin-top:2px;word-break:break-word}
+.in{color:var(--in)}.out{color:var(--out)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+input,select,button{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+button{cursor:pointer;width:auto}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.ghost{background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.num{text-align:right}
+td button{padding:3px 8px;font-size:13px}
+.empty{color:var(--muted);padding:16px 0;text-align:center}
+.msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+.cat{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.cat span.n{width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat .bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.cat .bar i{display:block;height:100%;background:var(--out)}
+.cat span.v{min-width:90px;text-align:right}
+.chartpanel{margin:0 0 12px}
+.ch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ch-title{font-weight:600;font-size:15px}
+.ch-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#chart svg{display:block}
+.chart2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.chart2 .panel{margin:0;min-width:0}
+#donut{display:flex;justify-content:center;margin:6px 0}
+.dl{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.dl i{width:10px;height:10px;border-radius:3px;flex:none}
+.dl .dn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .dv{color:var(--muted);white-space:nowrap}
+@media(max-width:640px){.chart2{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h1{margin:4px 0 12px}
+.lang{display:inline-flex}
+.lang button{border-radius:0;padding:4px 10px;font-size:13px}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Cash Flow Tracker</h1><div class="lang"><button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
+  <div class="panel chartpanel">
+    <div class="ch-head">
+      <div><div class="ch-title">Ringkasan arus kas</div><div class="ch-sub" id="chartSub"></div></div>
+      <div class="legend"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div>
+    </div>
+    <div id="chart"></div>
+  </div>
+  <div class="chart2">
+    <div class="panel">
+      <div class="ch-title">Saldo kumulatif</div><div class="ch-sub" id="lineSub"></div>
+      <div id="lineChart"></div>
+    </div>
+    <div class="panel">
+      <div class="ch-title">Pengeluaran per kategori</div><div class="ch-sub" id="donutSub"></div>
+      <div id="donut"></div><div id="donutLegend"></div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card"><small>Pemasukan</small><b class="in" id="sIn">Rp0</b></div>
+    <div class="card"><small>Pengeluaran</small><b class="out" id="sOut">Rp0</b></div>
+    <div class="card"><small>Saldo</small><b id="sBal">Rp0</b></div>
+  </div>
+
+  <form id="f" class="panel">
+    <h2 id="formTitle">Tambah transaksi</h2>
+    <div class="grid">
+      <div><label for="date">Tanggal</label><input type="date" id="date" required></div>
+      <div><label for="type">Jenis</label><select id="type"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
+      <div><label for="cat">Kategori</label><input id="cat" list="cats" placeholder="Gaji, Makan, dll" required></div>
+      <div><label for="amt">Jumlah (Rp)</label><input type="number" id="amt" min="1" step="any" inputmode="decimal" required></div>
+    </div>
+    <div class="row">
+      <div style="flex:1;min-width:160px"><label for="note">Keterangan (opsional)</label><input id="note"></div>
+      <button class="primary" type="submit" id="submitBtn">Tambah</button>
+      <button class="ghost" type="button" id="cancelBtn" hidden>Batal</button>
+    </div>
+    <datalist id="cats"></datalist>
+  </form>
+
+  <div class="panel">
+    <div class="grid">
+      <div><label for="month">Bulan</label><select id="month"></select></div>
+      <div><label for="ftype">Jenis</label><select id="ftype"><option value="">Semua</option><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
+      <div><label for="q">Cari</label><input id="q" placeholder="Kategori / keterangan"></div>
+    </div>
+    <div class="row">
+      <button class="primary" id="exp" type="button">Export Excel</button>
+      <button id="impBtn" type="button">Import Excel</button>
+      <button class="ghost" id="clr" type="button">Hapus semua</button>
+      <input type="file" id="file" accept=".xlsx,.xls" hidden>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th class="num">Jumlah</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty">Belum ada transaksi.</div>
+    </div>
+  </div>
+</div>
+<script src="xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
