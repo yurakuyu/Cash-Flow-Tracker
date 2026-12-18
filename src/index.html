@@ -5,39 +5,40 @@
 <title>Cash Flow Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#6b7380;--line:#e3e6ea;--in:#12805c;--out:#c53030;--accent:#2f5bea;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1e24;--text:#e8eaed;--muted:#99a1ad;--line:#2b313a;--in:#3ecf9a;--out:#ff7b7b;--accent:#6f93ff;color-scheme:dark}}
+:root{--bg:#f4f7fb;--card:#fff;--field:#f8fafc;--text:#0f172a;--muted:#64748b;--line:#e8edf4;--in:#059669;--out:#e11d48;--accent:#2563eb;--soft:#eaf1ff;--shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05);--head:rgba(255,255,255,.88);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#181d24;--field:#11161c;--text:#e8eaed;--muted:#9aa4b2;--line:#2a313b;--in:#3ecf9a;--out:#ff7b7b;--accent:#7aa2ff;--soft:#1f2a44;--shadow:none;--head:rgba(24,29,36,.88);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+.app-head{position:sticky;top:0;z-index:30;background:var(--head);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}
+.head-in{max-width:860px;margin:0 auto;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.app-head h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+.tools{display:flex;gap:8px;align-items:center}
 .wrap{max-width:860px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:4px 0 12px}
 h2{font-size:15px;margin:0 0 8px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px}
 .panel{margin-top:12px}
 .card small{color:var(--muted);display:block;font-size:12px}
-.card b{font-size:15px;display:block;margin-top:2px;word-break:break-word}
+.card b{font-size:16px;display:block;margin-top:2px;word-break:break-word}
+.note{display:block;font-size:11px;color:var(--muted);margin-top:2px;min-height:15px}
 .in{color:var(--in)}.out{color:var(--out)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
-input,select,button{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input,select,button{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
 button{cursor:pointer;width:auto}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 button.ghost{background:transparent}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px}
 .scroll{overflow-x:auto;margin-top:8px}
 table{border-collapse:collapse;width:100%;min-width:600px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-size:12px;color:var(--muted);font-weight:600}
 .num{text-align:right}
 td button{padding:3px 8px;font-size:13px}
 .empty{color:var(--muted);padding:16px 0;text-align:center}
 .msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
-.cat{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
-.cat span.n{width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cat .bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.cat .bar i{display:block;height:100%;background:var(--out)}
-.cat span.v{min-width:90px;text-align:right}
 .chartpanel{margin:0 0 12px}
 .ch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .ch-title{font-weight:600;font-size:15px}
@@ -52,20 +53,25 @@ td button{padding:3px 8px;font-size:13px}
 .dl i{width:10px;height:10px;border-radius:3px;flex:none}
 .dl .dn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dl .dv{color:var(--muted);white-space:nowrap}
-@media(max-width:640px){.chart2{grid-template-columns:1fr}}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top h1{margin:4px 0 12px}
 .lang{display:inline-flex}
 .lang button{border-radius:0;padding:4px 10px;font-size:13px}
 .lang button:first-child{border-radius:8px 0 0 8px}
 .lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
 .lang button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.icon-btn{width:34px;height:30px;padding:0;border-radius:8px;font-size:16px;line-height:1}
+.acc{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.acc .chip{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent);flex:none}
+.acc .an{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc .av{font-weight:600;white-space:nowrap}
+.acc button{padding:3px 8px;font-size:13px}
+.accform{margin-top:10px}
+@media(max-width:640px){.chart2{grid-template-columns:1fr}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<header class="app-head"><div class="head-in"><h1>Cash Flow Tracker</h1><div class="tools"><div class="lang"><button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">&#9790;</button></div></div></header>
 <div class="wrap">
-  <div class="top"><h1>Cash Flow Tracker</h1><div class="lang"><button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-label="English">EN</button></div></div>
   <div class="panel chartpanel">
     <div class="ch-head">
       <div><div class="ch-title">Ringkasan arus kas</div><div class="ch-sub" id="chartSub"></div></div>
@@ -86,7 +92,20 @@ td button{padding:3px 8px;font-size:13px}
   <div class="cards">
     <div class="card"><small>Pemasukan</small><b class="in" id="sIn">Rp0</b></div>
     <div class="card"><small>Pengeluaran</small><b class="out" id="sOut">Rp0</b></div>
-    <div class="card"><small>Saldo</small><b id="sBal">Rp0</b></div>
+    <div class="card"><small>Saldo</small><b id="sBal">Rp0</b><span class="note" id="sBalNote"></span></div>
+  </div>
+
+  <div class="panel">
+    <div class="ch-head"><div><div class="ch-title">Saldo awal (Bank / E-wallet)</div><div class="ch-sub" id="accSub"></div></div></div>
+    <div id="accList"></div>
+    <form id="accF" class="accform">
+      <div class="grid">
+        <div><label for="accName">Nama akun</label><input id="accName" placeholder="Nama (BCA, GoPay, dll)" required></div>
+        <div><label for="accKind">Jenis</label><select id="accKind"><option value="bank">Bank</option><option value="ewallet">E-wallet</option><option value="cash">Tunai</option></select></div>
+        <div><label for="accAmt">Saldo (Rp)</label><input type="number" id="accAmt" step="any" inputmode="decimal" required></div>
+      </div>
+      <div class="row"><button class="primary" type="submit" id="accBtn">Tambah</button><button class="ghost" type="button" id="accCancel" hidden>Batal</button></div>
+    </form>
   </div>
 
   <form id="f" class="panel">

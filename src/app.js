@@ -4,7 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"], BULAN = BULAN_ID;
   var BULAN_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var EN = {"Semua bulan": "All months", "Belum ada data.": "No data yet.", "saldo akhir ": "ending balance ", "Grafik saldo kumulatif": "Cumulative balance chart", "Belum ada pengeluaran.": "No expenses yet.", "Lainnya": "Others", "Total ": "Total ", "Donut pengeluaran per kategori": "Expenses by category donut chart", "Pengeluaran": "Expenses", "Grafik muncul setelah ada transaksi.": "The chart appears once you add transactions.", " · bersih ": " · net ", "Grafik pemasukan dan pengeluaran per bulan": "Monthly income and expense chart", "Pemasukan": "Income", "Edit": "Edit", "Hapus": "Delete", "Hapus transaksi ini?": "Delete this transaction?", "Edit transaksi": "Edit transaction", "Simpan": "Save", "Tambah transaksi": "Add transaction", "Tambah": "Add", "Hapus SEMUA transaksi? Pastikan sudah di-export dulu.": "Delete ALL transactions? Make sure you exported first.", "Tanggal": "Date", "Jenis": "Type", "Kategori": "Category", "Keterangan": "Note", "Saldo": "Balance", "Total": "Total", "Bulan": "Month", "Arus kas bersih": "Net cash flow", "Transaksi": "Transactions", "Ringkasan Bulanan": "Monthly Summary", "Per Kategori": "By Category", "Belum ada transaksi untuk diekspor.": "No transactions to export.", "Laporan cash flow": "Cash flow report", "Simpan atau kirim file Excel": "Save or share the Excel file", "File ": "File ", " siap. Pilih tujuan simpan di menu yang muncul.": " is ready. Choose where to save it in the menu.", " diunduh.": " downloaded.", "Dibatalkan.": "Cancelled.", "Gagal export: ": "Export failed: ", "Import selesai: ": "Import finished: ", " ditambahkan, ": " added, ", " duplikat dilewati, ": " duplicates skipped, ", " baris tidak valid.": " invalid rows.", "File tidak bisa dibaca: ": "Could not read file: ", "Hapus transaksi": "Delete transaction", "Library Excel belum termuat. Coba muat ulang halaman.": "Excel library not loaded. Try reloading the page.", "Fitur unduh file tidak tersedia di tampilan ini.": "File download is not available in this view.", " berhasil disimpan.": " saved successfully.", "Unduhan dibatalkan.": "Download cancelled.", "Gagal menyimpan file": "Failed to save file", "Unduhan tidak tersedia di tampilan ini": "Download is not available in this view", "Ringkasan arus kas": "Cash flow summary", "Saldo kumulatif": "Cumulative balance", "Pengeluaran per kategori": "Expenses by category", "Total pemasukan": "Total income", "Total pengeluaran": "Total expenses", "Jumlah (Rp)": "Amount (Rp)", "Keterangan (opsional)": "Note (optional)", "Batal": "Cancel", "Semua": "All", "Cari": "Search", "Export Excel": "Export Excel", "Import Excel": "Import Excel", "Hapus semua": "Delete all", "Jumlah": "Amount", "Belum ada transaksi.": "No transactions yet.", "Filter bulan": "Filter by month", "Export ke Excel": "Export to Excel", "Gaji, Makan, dll": "Salary, Food, etc.", "Kategori / keterangan": "Category / note"};
+  var EN = {"Saldo awal (Bank / E-wallet)":"Opening balance (Bank / E-wallet)","Saldo awal":"Opening balance","Nama akun":"Account name","Nama (BCA, GoPay, dll)":"Name (BCA, GoPay, etc.)","Saldo (Rp)":"Balance (Rp)","Tunai":"Cash","Belum ada saldo awal.":"No opening balance yet.","Hapus saldo awal ini?":"Delete this opening balance?","Termasuk saldo awal ":"Includes opening balance ","Saldo Awal":"Opening Balances","Nama":"Name","Semua bulan": "All months", "Belum ada data.": "No data yet.", "saldo akhir ": "ending balance ", "Grafik saldo kumulatif": "Cumulative balance chart", "Belum ada pengeluaran.": "No expenses yet.", "Lainnya": "Others", "Total ": "Total ", "Donut pengeluaran per kategori": "Expenses by category donut chart", "Pengeluaran": "Expenses", "Grafik muncul setelah ada transaksi.": "The chart appears once you add transactions.", " · bersih ": " · net ", "Grafik pemasukan dan pengeluaran per bulan": "Monthly income and expense chart", "Pemasukan": "Income", "Edit": "Edit", "Hapus": "Delete", "Hapus transaksi ini?": "Delete this transaction?", "Edit transaksi": "Edit transaction", "Simpan": "Save", "Tambah transaksi": "Add transaction", "Tambah": "Add", "Hapus SEMUA transaksi? Pastikan sudah di-export dulu.": "Delete ALL transactions? Make sure you exported first.", "Tanggal": "Date", "Jenis": "Type", "Kategori": "Category", "Keterangan": "Note", "Saldo": "Balance", "Total": "Total", "Bulan": "Month", "Arus kas bersih": "Net cash flow", "Transaksi": "Transactions", "Ringkasan Bulanan": "Monthly Summary", "Per Kategori": "By Category", "Belum ada transaksi untuk diekspor.": "No transactions to export.", "Laporan cash flow": "Cash flow report", "Simpan atau kirim file Excel": "Save or share the Excel file", "File ": "File ", " siap. Pilih tujuan simpan di menu yang muncul.": " is ready. Choose where to save it in the menu.", " diunduh.": " downloaded.", "Dibatalkan.": "Cancelled.", "Gagal export: ": "Export failed: ", "Import selesai: ": "Import finished: ", " ditambahkan, ": " added, ", " duplikat dilewati, ": " duplicates skipped, ", " baris tidak valid.": " invalid rows.", "File tidak bisa dibaca: ": "Could not read file: ", "Hapus transaksi": "Delete transaction", "Library Excel belum termuat. Coba muat ulang halaman.": "Excel library not loaded. Try reloading the page.", "Fitur unduh file tidak tersedia di tampilan ini.": "File download is not available in this view.", " berhasil disimpan.": " saved successfully.", "Unduhan dibatalkan.": "Download cancelled.", "Gagal menyimpan file": "Failed to save file", "Unduhan tidak tersedia di tampilan ini": "Download is not available in this view", "Ringkasan arus kas": "Cash flow summary", "Saldo kumulatif": "Cumulative balance", "Pengeluaran per kategori": "Expenses by category", "Total pemasukan": "Total income", "Total pengeluaran": "Total expenses", "Jumlah (Rp)": "Amount (Rp)", "Keterangan (opsional)": "Note (optional)", "Batal": "Cancel", "Semua": "All", "Cari": "Search", "Export Excel": "Export Excel", "Import Excel": "Import Excel", "Hapus semua": "Delete all", "Jumlah": "Amount", "Belum ada transaksi.": "No transactions yet.", "Filter bulan": "Filter by month", "Export ke Excel": "Export to Excel", "Gaji, Makan, dll": "Salary, Food, etc.", "Kategori / keterangan": "Category / note"};
   var LANG = "id";
   try { LANG = localStorage.getItem("cashflow_lang") || (/^(id|in)/i.test(navigator.language || "id") ? "id" : "en"); } catch (e) {}
   function _t(s) { return LANG === "en" && EN.hasOwnProperty(s) ? EN[s] : s; }
@@ -38,6 +38,7 @@
 
   function rp(n) { return (n < 0 ? "-" : "") + "Rp" + Math.abs(Math.round(n)).toLocaleString("id-ID"); }
   function load() { try { var r = localStorage.getItem(KEY); tx = r ? (JSON.parse(r) || []) : []; } catch (e) { tx = []; } }
+  function loadAcc() { try { var r = localStorage.getItem(ACC_KEY); accs = r ? (JSON.parse(r) || []) : []; } catch (e) { accs = []; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(tx)); } catch (e) {} }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -88,7 +89,7 @@
   function renderLine() {
     var box = $("lineChart"); if (!box) return;
     box.textContent = ""; $("lineSub").textContent = "";
-    var m = $("month").value, bal = 0, opening = 0, days = [], idx = {};
+    var m = $("month").value, bal = openTotal(), opening = openTotal(), days = [], idx = {};
     tx.slice().sort(cmpDate).forEach(function (t) {
       var mo = t.date.slice(0, 7), d = t.type === "in" ? t.amt : -t.amt;
       if (m && mo > m) return;
@@ -97,7 +98,6 @@
       if (idx[t.date] === undefined) { idx[t.date] = days.length; days.push({ d: t.date, v: bal }); } else days[idx[t.date]].v = bal;
     });
     if (m && days.length && days[0].d !== m + "-01") days.unshift({ d: m + "-01", v: opening });
-    days = days.slice(-60);
     if (!days.length) { emptyMsg(box, _t("Belum ada data.")); return; }
     var last = days[days.length - 1];
     $("lineSub").textContent = (m ? mLabel(m) + " · " : "") + _t("saldo akhir ") + rp(last.v);
@@ -174,51 +174,94 @@
     box.textContent = ""; $("chartSub").textContent = "";
     var mm = {};
     tx.forEach(function (t) { var k = t.date.slice(0, 7), o = mm[k] || (mm[k] = { i: 0, o: 0 }); if (t.type === "in") o.i += t.amt; else o.o += t.amt; });
-    var ks = Object.keys(mm).sort().slice(-6);
-    if (!ks.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = _t("Grafik muncul setelah ada transaksi."); box.appendChild(e); return; }
+    var ks = Object.keys(mm).sort();
+    if (!ks.length) { emptyMsg(box, _t("Grafik muncul setelah ada transaksi.")); return; }
     var last = mm[ks[ks.length - 1]], net = last.i - last.o;
     $("chartSub").textContent = mLabel(ks[ks.length - 1]) + _t(" · bersih ") + (net > 0 ? "+" : "") + rp(net);
     var max = 0; ks.forEach(function (k) { max = Math.max(max, mm[k].i, mm[k].o); });
-    var pow = Math.pow(10, Math.floor(Math.log10(max / 4))), n = (max / 4) / pow;
-    var step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * pow, top = step * Math.ceil(max / step - 1e-9);
-    var W = Math.max(box.clientWidth, 280), H = 200, L = 46, R = 6, T = 10, B = 24, pw = W - L - R, ph = H - T - B, NS = "http://www.w3.org/2000/svg";
-    var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
-    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", _t("Grafik pemasukan dan pengeluaran per bulan"));
-    function el(tag, attrs, style) {
-      var x = document.createElementNS(NS, tag);
-      for (var a in attrs) x.setAttribute(a, attrs[a]);
-      for (var s in style) x.style[s] = style[s];
-      svg.appendChild(x); return x;
-    }
+    var step = niceStep(max / 4), top = step * Math.ceil(max / step - 1e-9);
+    // semua bulan ditampilkan: dirapatkan otomatis; jika terlalu banyak, bisa digeser ke samping
+    var avail = Math.max(box.clientWidth, 280), H = 200, L = 40, R = 6, T = 10, MING = 26;
+    var gw = Math.max((avail - L - R) / ks.length, MING), compact = gw < 42, B = compact ? 38 : 24;
+    var ph = H - T - B, pw = gw * ks.length, bw = Math.min(22, gw * 0.3);
+    var wrap = document.createElement("div"); wrap.style.display = "flex";
+    var ax = document.createElementNS(SVGNS, "svg"); ax.setAttribute("width", L); ax.setAttribute("height", H); ax.setAttribute("aria-hidden", "true");
+    var scr = document.createElement("div"); scr.style.flex = "1"; scr.style.minWidth = "0"; scr.style.overflowX = "auto";
+    var sv = document.createElementNS(SVGNS, "svg");
+    sv.setAttribute("viewBox", "0 0 " + (pw + R) + " " + H); sv.setAttribute("width", pw + R); sv.setAttribute("height", H);
+    sv.setAttribute("role", "img"); sv.setAttribute("aria-label", _t("Grafik pemasukan dan pengeluaran per bulan"));
     for (var v = 0; v <= top + 1e-9; v += step) {
       var y = T + ph - v / top * ph;
-      el("line", { x1: L, x2: W - R, y1: y, y2: y }, { stroke: "var(--line)", strokeWidth: "1" });
-      var lb = el("text", { x: L - 6, y: y + 3, "text-anchor": "end" }, { fill: "var(--muted)", fontSize: "10px" }); lb.textContent = fmtAx(v);
+      S(sv, "line", { x1: 0, x2: pw + R, y1: y, y2: y }, { stroke: "var(--line)", strokeWidth: "1" });
+      var lb = S(ax, "text", { x: L - 6, y: y + 3, "text-anchor": "end" }, { fill: "var(--muted)", fontSize: "10px" }); lb.textContent = fmtAx(v);
     }
-    var sel = $("month").value, gw = pw / ks.length, bw = Math.min(22, gw * 0.3);
+    var sel = $("month").value;
     ks.forEach(function (k, idx) {
-      var cx = L + gw * (idx + 0.5), op = sel && sel !== k ? "0.35" : "1", p = k.split("-");
+      var cx = gw * (idx + 0.5), op = sel && sel !== k ? "0.35" : "1", p = k.split("-");
       [["i", "--in", _t("Pemasukan"), -bw - 1.5], ["o", "--out", _t("Pengeluaran"), 1.5]].forEach(function (d) {
         var val = mm[k][d[0]], h = val / top * ph;
-        var r = el("rect", { x: cx + d[3], y: T + ph - h, width: bw, height: Math.max(h, val > 0 ? 1 : 0), rx: 3 }, { fill: "var(" + d[1] + ")", opacity: op });
-        var ti = document.createElementNS(NS, "title"); ti.textContent = mLabel(k) + " · " + d[2] + ": " + rp(val); r.appendChild(ti);
+        var r = S(sv, "rect", { x: cx + d[3], y: T + ph - h, width: bw, height: Math.max(h, val > 0 ? 1 : 0), rx: Math.min(3, bw / 2) }, { fill: "var(" + d[1] + ")", opacity: op });
+        tip(r, mLabel(k) + " · " + d[2] + ": " + rp(val));
       });
-      var tl = el("text", { x: cx, y: H - 7, "text-anchor": "middle" }, { fill: "var(--muted)", fontSize: "10px" });
-      tl.textContent = BULAN[+p[1] - 1].slice(0, 3) + " " + p[0].slice(2);
+      var mn = BULAN[+p[1] - 1].slice(0, 3);
+      if (compact) {
+        var t1 = S(sv, "text", { x: cx, y: H - B + 14, "text-anchor": "middle" }, { fill: "var(--muted)", fontSize: "10px" }); t1.textContent = mn;
+        if (idx === 0 || p[1] === "01") { var t2 = S(sv, "text", { x: cx, y: H - B + 27, "text-anchor": "middle" }, { fill: "var(--muted)", fontSize: "10px", fontWeight: "600" }); t2.textContent = p[0]; }
+      } else {
+        var tl = S(sv, "text", { x: cx, y: H - 7, "text-anchor": "middle" }, { fill: "var(--muted)", fontSize: "10px" }); tl.textContent = mn + " " + p[0].slice(2);
+      }
     });
-    box.appendChild(svg);
+    scr.appendChild(sv); wrap.appendChild(ax); wrap.appendChild(scr); box.appendChild(wrap);
+    var si = ks.indexOf(sel);
+    scr.scrollLeft = si >= 0 ? gw * (si + 0.5) - scr.clientWidth / 2 : scr.scrollWidth;
   }
   window.addEventListener("resize", function () { renderChart(); renderLine(); renderDonut(); });
 
+  var ACC_KEY = "cashflow_accounts_v1", accs = [], editAcc = null, THEME = "light";
+  var KINDS = { bank: "Bank", ewallet: "E-wallet", cash: "Tunai" };
+  try { THEME = localStorage.getItem("cashflow_theme") === "dark" ? "dark" : "light"; } catch (e) {}
+  function applyTheme() { document.documentElement.setAttribute("data-theme", THEME); var b = $("themeBtn"); if (b) b.textContent = THEME === "dark" ? "\u2600" : "\u263E"; }
+  $("themeBtn").addEventListener("click", function () { THEME = THEME === "dark" ? "light" : "dark"; try { localStorage.setItem("cashflow_theme", THEME); } catch (e) {} applyTheme(); render(); });
+  function saveAcc() { try { localStorage.setItem(ACC_KEY, JSON.stringify(accs)); } catch (e) {} }
+  function openTotal() { return accs.reduce(function (s, a) { return s + a.amt; }, 0); }
+  function kindFrom(v) { v = String(v || "").toLowerCase(); return /wallet/.test(v) ? "ewallet" : /tunai|cash/.test(v) ? "cash" : "bank"; }
+  function resetAcc() { editAcc = null; $("accName").value = ""; $("accAmt").value = ""; $("accKind").value = "bank"; $("accBtn").textContent = _t("Tambah"); $("accCancel").hidden = true; }
+  function renderAccounts() {
+    var box = $("accList"); if (!box) return;
+    box.textContent = ""; $("accSub").textContent = accs.length ? _t("Total ") + rp(openTotal()) : "";
+    if (!accs.length) { emptyMsg(box, _t("Belum ada saldo awal.")); return; }
+    accs.forEach(function (a) {
+      var row = document.createElement("div"); row.className = "acc";
+      function sp(cls, txt) { var s = document.createElement("span"); s.className = cls; s.textContent = txt; row.appendChild(s); }
+      sp("chip", _t(KINDS[a.kind] || "Bank")); sp("an", a.name); sp("av", rp(a.amt));
+      var be = document.createElement("button"); be.type = "button"; be.textContent = _t("Edit");
+      be.onclick = function () { editAcc = a.id; $("accName").value = a.name; $("accKind").value = a.kind; $("accAmt").value = a.amt; $("accBtn").textContent = _t("Simpan"); $("accCancel").hidden = false; $("accName").focus(); };
+      var bd = document.createElement("button"); bd.type = "button"; bd.textContent = _t("Hapus"); bd.style.color = "var(--out)";
+      bd.onclick = function () { if (!confirm(_t("Hapus saldo awal ini?"))) return; accs = accs.filter(function (x) { return x.id !== a.id; }); saveAcc(); render(); };
+      row.appendChild(be); row.appendChild(bd); box.appendChild(row);
+    });
+  }
+  $("accF").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var amt = parseFloat($("accAmt").value), name = $("accName").value.trim(); if (!name || isNaN(amt)) return;
+    var rec = { name: name, kind: $("accKind").value, amt: amt };
+    if (editAcc) accs = accs.map(function (x) { return x.id === editAcc ? Object.assign({ id: editAcc }, rec) : x; });
+    else { rec.id = uid(); accs.push(rec); }
+    saveAcc(); resetAcc(); render();
+  });
+  $("accCancel").addEventListener("click", resetAcc);
+
   function render() {
-    renderChart(); renderLine(); renderDonut();
+    renderAccounts(); renderChart(); renderLine(); renderDonut();
     var list = filtered(), i = 0, o = 0, cm = {};
     list.forEach(function (t) {
       if (t.type === "in") i += t.amt; else { o += t.amt; cm[t.cat] = (cm[t.cat] || 0) + t.amt; }
     });
     $("sIn").textContent = rp(i); $("sOut").textContent = rp(o);
-    var b = $("sBal"); b.textContent = rp(i - o); b.className = (i - o) >= 0 ? "in" : "out";
+    var bm = $("month").value, ob = openTotal(), bal = ob;
+    tx.forEach(function (t) { if (!bm || t.date.slice(0, 7) <= bm) bal += t.type === "in" ? t.amt : -t.amt; });
+    var b = $("sBal"); b.textContent = rp(bal); b.className = bal >= 0 ? "in" : "out";
+    $("sBalNote").textContent = accs.length ? _t("Termasuk saldo awal ") + rp(ob) : "";
 
     var tb = $("tb"); tb.textContent = "";
     list.slice().reverse().forEach(function (t) {
@@ -272,12 +315,13 @@
   // ---------- EXPORT ----------
   function buildWorkbook(list) {
     var rows = [[_t("Tanggal"), _t("Jenis"), _t("Kategori"), _t("Keterangan"), _t("Pemasukan"), _t("Pengeluaran"), _t("Saldo")]], bal = 0, ti = 0, to = 0;
+    if (list.length) { bal = openTotal(); tx.forEach(function (t) { if (t.date < list[0].date) bal += t.type === "in" ? t.amt : -t.amt; }); rows.push(["", "", "", _t("Saldo awal"), "", "", bal]); }
     list.forEach(function (t) {
       var inn = t.type === "in" ? t.amt : 0, out = t.type === "out" ? t.amt : 0;
       bal += inn - out; ti += inn; to += out;
       rows.push([t.date, t.type === "in" ? _t("Pemasukan") : _t("Pengeluaran"), t.cat, t.note || "", inn, out, bal]);
     });
-    rows.push([]); rows.push(["", "", "", _t("Total"), ti, to, ti - to]);
+    rows.push([]); rows.push(["", "", "", _t("Total"), ti, to, bal]);
     var ws1 = XLSX.utils.aoa_to_sheet(rows);
     ws1["!cols"] = [{ wch: 12 }, { wch: 12 }, { wch: 18 }, { wch: 28 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
     for (var r = 1; r < rows.length; r++) ["E", "F", "G"].forEach(function (c) { var cell = ws1[c + (r + 1)]; if (cell && typeof cell.v === "number") cell.z = '"Rp"#,##0'; });
@@ -302,6 +346,13 @@
     XLSX.utils.book_append_sheet(wb, ws1, _t("Transaksi"));
     XLSX.utils.book_append_sheet(wb, ws2, _t("Ringkasan Bulanan"));
     XLSX.utils.book_append_sheet(wb, ws3, _t("Per Kategori"));
+    if (accs.length) {
+      var ar = [[_t("Nama"), _t("Jenis"), _t("Jumlah")]];
+      accs.forEach(function (a) { ar.push([a.name, _t(KINDS[a.kind] || "Bank"), a.amt]); });
+      var ws4 = XLSX.utils.aoa_to_sheet(ar); ws4["!cols"] = [{ wch: 22 }, { wch: 14 }, { wch: 16 }];
+      for (var q4 = 1; q4 < ar.length; q4++) { var c4 = ws4["C" + (q4 + 1)]; if (c4) c4.z = '"Rp"#,##0'; }
+      XLSX.utils.book_append_sheet(wb, ws4, _t("Saldo Awal"));
+    }
     return wb;
   }
 
@@ -341,7 +392,7 @@
     rd.onload = function () {
       try {
         var wb = XLSX.read(new Uint8Array(rd.result), { type: "array", cellDates: true });
-        var ws = wb.Sheets[_t("Transaksi")] || wb.Sheets[wb.SheetNames[0]];
+        var ws = wb.Sheets["Transaksi"] || wb.Sheets["Transactions"] || wb.Sheets[wb.SheetNames[0]];
         var rows = XLSX.utils.sheet_to_json(ws, { defval: "" }), added = 0, dup = 0, bad = 0;
         rows.forEach(function (r) {
           var d = normDate(col(r,"Tanggal")); if (!d && !col(r,"Kategori")) return;
@@ -352,6 +403,12 @@
           if (exists) { dup++; return; }
           tx.push({ id: uid(), date: d, type: type, cat: cat, note: note, amt: amt }); added++;
         });
+        var wsA = wb.Sheets["Saldo Awal"] || wb.Sheets["Opening Balances"];
+        if (wsA) { XLSX.utils.sheet_to_json(wsA, { defval: "" }).forEach(function (r) {
+          var nm = String(col(r, "Nama")).trim(), am = parseFloat(col(r, "Jumlah")), kd = kindFrom(col(r, "Jenis"));
+          if (!nm || isNaN(am) || accs.some(function (a) { return a.name === nm && a.amt === am && a.kind === kd; })) return;
+          accs.push({ id: uid(), name: nm, kind: kd, amt: am });
+        }); saveAcc(); }
         save(); renderMonths(); renderCats(); render();
         toast(_t("Import selesai: ") + added + _t(" ditambahkan, ") + dup + _t(" duplikat dilewati, ") + bad + _t(" baris tidak valid."));
       } catch (err) { toast(_t("File tidak bisa dibaca: ") + (err && err.message ? err.message : err)); }
@@ -361,5 +418,5 @@
   });
 
   $("date").value = todayStr();
-  load(); setLang(LANG, true);
+  applyTheme(); load(); loadAcc(); setLang(LANG, true);
 })();
