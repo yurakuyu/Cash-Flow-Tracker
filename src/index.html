@@ -65,6 +65,9 @@ td button{padding:3px 8px;font-size:13px}
 .acc .av{font-weight:600;white-space:nowrap}
 .acc button{padding:3px 8px;font-size:13px}
 .accform{margin-top:10px}
+.setrow{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:10px}
+.setrow label{margin:0}
+.setrow select{width:auto}
 @media(max-width:640px){.chart2{grid-template-columns:1fr}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}}
 </style>
@@ -72,6 +75,7 @@ td button{padding:3px 8px;font-size:13px}
 <body>
 <header class="app-head"><div class="head-in"><h1>Cash Flow Tracker</h1><div class="tools"><div class="lang"><button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">&#9790;</button></div></div></header>
 <div class="wrap">
+  <div class="setrow"><label for="curSel">Mata uang</label><select id="curSel"><option value="IDR">IDR (Rp)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="SGD">SGD (S$)</option><option value="JPY">JPY (¥)</option><option value="AUD">AUD (A$)</option><option value="GBP">GBP (£)</option><option value="MYR">MYR (RM)</option></select></div>
   <div class="panel chartpanel">
     <div class="ch-head">
       <div><div class="ch-title">Ringkasan arus kas</div><div class="ch-sub" id="chartSub"></div></div>
@@ -108,13 +112,29 @@ td button{padding:3px 8px;font-size:13px}
     </form>
   </div>
 
+  <div class="panel">
+    <div class="ch-head"><div><div class="ch-title">Transaksi berulang</div><div class="ch-sub" id="recSub"></div></div></div>
+    <div id="recList"></div>
+    <form id="recF" class="accform">
+      <div class="grid">
+        <div><label for="recType">Jenis</label><select id="recType"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
+        <div><label for="recCat">Kategori</label><input id="recCat" list="cats" placeholder="Gaji, Sewa, dll" required></div>
+        <div><label for="recAmt">Jumlah (Rp)</label><input type="number" id="recAmt" min="0.01" step="any" inputmode="decimal" required></div>
+        <div><label for="recFreq">Ulangi</label><select id="recFreq"><option value="daily">Harian</option><option value="weekly">Mingguan</option><option value="monthly" selected>Bulanan</option><option value="yearly">Tahunan</option></select></div>
+        <div><label for="recStart">Mulai</label><input type="date" id="recStart" required></div>
+        <div><label for="recEnd">Berakhir (opsional)</label><input type="date" id="recEnd"></div>
+      </div>
+      <div class="row"><div style="flex:1;min-width:160px"><label for="recNote">Keterangan (opsional)</label><input id="recNote"></div><button class="primary" type="submit">Tambah</button></div>
+    </form>
+  </div>
+
   <form id="f" class="panel">
     <h2 id="formTitle">Tambah transaksi</h2>
     <div class="grid">
       <div><label for="date">Tanggal</label><input type="date" id="date" required></div>
       <div><label for="type">Jenis</label><select id="type"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
       <div><label for="cat">Kategori</label><input id="cat" list="cats" placeholder="Gaji, Makan, dll" required></div>
-      <div><label for="amt">Jumlah (Rp)</label><input type="number" id="amt" min="1" step="any" inputmode="decimal" required></div>
+      <div><label for="amt">Jumlah (Rp)</label><input type="number" id="amt" min="0.01" step="any" inputmode="decimal" required></div>
     </div>
     <div class="row">
       <div style="flex:1;min-width:160px"><label for="note">Keterangan (opsional)</label><input id="note"></div>
@@ -144,6 +164,14 @@ td button{padding:3px 8px;font-size:13px}
       </table>
       <div class="empty" id="empty">Belum ada transaksi.</div>
     </div>
+  </div>
+  <div class="panel">
+    <div class="ch-head"><div class="ch-title">Laporan</div></div>
+    <div class="grid">
+      <div><label for="repKind">Jenis laporan</label><select id="repKind"><option value="month">Bulanan</option><option value="year">Tahunan</option></select></div>
+      <div><label for="repPeriod">Periode</label><select id="repPeriod"></select></div>
+    </div>
+    <div class="row"><button class="primary" id="repPdf" type="button">Unduh PDF</button><button id="repImg" type="button">Simpan Foto</button></div>
   </div>
 </div>
 <script src="xlsx.full.min.js"></script>
