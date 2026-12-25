@@ -110,9 +110,25 @@ body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--safe-a
 .sheet-h h2{margin:0;font-size:17px}
 .snack{position:fixed;left:12px;right:12px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));z-index:60;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .snack:empty{display:none}
+.si{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.si:last-child{border-bottom:0;padding-bottom:0}
+.si i{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.si.good i{background:var(--in)}.si.warn i{background:var(--out)}.si.info i{background:var(--accent)}
+.si.head{font-weight:700;font-size:15px}
 .about{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font-size:13px}
 .about img{width:48px;height:48px;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:380px){.tv{font-size:15px}.tl{font-size:10px}}
+.tiles{grid-template-columns:repeat(4,1fr);gap:6px}
+.tt{padding:8px 2px 6px}
+.tl{font-size:10px;min-height:24px}
+.tv{font-size:clamp(11px,3.3vw,15px);overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.td{font-size:10px;padding:5px 2px}
+.t-purple .tt{background:linear-gradient(#a78bfa,#7c5cf0)}.t-purple .td{background:#e4dcff;color:#5b3fd0}
+.tile-legend{font-size:11px;color:var(--muted);margin:-2px 2px 12px;line-height:1.5}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duo .panel{margin:0;min-width:0;padding:12px 10px}
+#donutA,#donutE{display:flex;justify-content:center;margin:6px 0}
+@media(min-width:700px){.tv{font-size:16px}.tl{font-size:12px}.td{font-size:12px}}
 </style>
 </head>
 <body>
@@ -123,23 +139,28 @@ body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--safe-a
   <div class="dash-date" id="dashDate"></div>
   <div class="tiles">
     <div class="tile t-blue"><div class="tt"><div class="tl">Kekayaan Bersih</div><div class="tv" id="tNW">-</div></div><div class="td" id="tNWd">&nbsp;</div></div>
-    <div class="tile t-green"><div class="tt"><div class="tl">Aset</div><div class="tv" id="tAs">-</div></div><div class="td" id="tAsd">&nbsp;</div></div>
+    <div class="tile t-purple"><div class="tt"><div class="tl">Aset</div><div class="tv" id="tAs">-</div></div><div class="td" id="tAsd">&nbsp;</div></div>
+    <div class="tile t-green"><div class="tt"><div class="tl">Pemasukan bulan ini</div><div class="tv" id="tIn">-</div></div><div class="td" id="tInd">&nbsp;</div></div>
     <div class="tile t-red"><div class="tt"><div class="tl">Pengeluaran bulan ini</div><div class="tv" id="tEx">-</div></div><div class="td" id="tExd">&nbsp;</div></div>
   </div>
+  <div class="tile-legend" id="tileLegend"></div>
   <div class="panel" style="margin-top:0">
     <div class="ch-head"><div><div class="ch-title">Kekayaan Bersih</div><div class="ch-sub" id="lineSub"></div></div>
       <div class="seg" id="nwSeg"><button type="button" data-r="6">6B</button><button type="button" data-r="12">1T</button><button type="button" data-r="24">2T</button><button type="button" data-r="0" class="on">Semua</button></div></div>
     <div id="lineChart"></div>
   </div>
-  <div class="panel">
-    <div class="ch-head"><div><div class="ch-title" id="donutTitle">Pengeluaran per kategori</div><div class="ch-sub" id="donutSub"></div></div>
-      <div class="seg" id="dmSeg"><button type="button" data-dm="assets">Aset</button><button type="button" data-dm="exp" class="on">Pengeluaran</button></div></div>
-    <div id="donut"></div><div id="donutLegend"></div>
+  <div class="duo">
+    <div class="panel"><div class="ch-head"><div><div class="ch-title">Aset per kelas</div><div class="ch-sub" id="donutASub"></div></div></div><div id="donutA"></div><div id="donutALegend"></div></div>
+    <div class="panel"><div class="ch-head"><div><div class="ch-title">Pengeluaran per kategori</div><div class="ch-sub" id="donutESub"></div></div></div><div id="donutE"></div><div id="donutELegend"></div></div>
   </div>
   <div class="panel">
     <div class="ch-head"><div><div class="ch-title">Ringkasan arus kas</div><div class="ch-sub" id="chartSub"></div></div>
       <div class="legend"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div></div>
     <div id="chart"></div>
+  </div>
+  <div class="panel sumcard">
+    <div class="ch-head"><div><div class="ch-title">Ringkasan</div><div class="ch-sub" id="sumSub"></div></div></div>
+    <div id="sumList"></div>
   </div>
 </section>
 
