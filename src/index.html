@@ -70,66 +70,180 @@ td button{padding:3px 8px;font-size:13px}
 .setrow select{width:auto}
 @media(max-width:640px){.chart2{grid-template-columns:1fr}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}}
+
+body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);flex:none;background:#fff}
+.app-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{display:none}.view.on{display:block}
+.dash-date{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tile{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+.tt{padding:10px 6px 8px;text-align:center;color:#fff}
+.tl{font-size:11px;opacity:.92;line-height:1.2;min-height:26px;display:flex;align-items:center;justify-content:center}
+.tv{font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
+.td{font-size:11px;font-weight:600;text-align:center;padding:6px 4px;white-space:nowrap}
+.t-blue .tt{background:linear-gradient(#4a9bff,#2f7bf0)}.t-blue .td{background:#cfe3ff;color:#1d5fd0}
+.t-green .tt{background:linear-gradient(#3ecf6c,#22b455)}.t-green .td{background:#c9f1d6;color:#15803d}
+.t-red .tt{background:linear-gradient(#ff6b6b,#ee4444)}.t-red .td{background:#ffd3d3;color:#c62828}
+.seg{display:inline-flex;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff;font-weight:600}
+.seg.wide{display:flex;margin-bottom:12px}.seg.wide button{flex:1;padding:7px 4px;font-size:13px}
+.vhead{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
+.vhead h2{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+.cards3 .card b{font-size:14px}
+.ast-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}
+.ast-h i{width:10px;height:10px;border-radius:3px}.ast-h span.s{margin-left:auto;font-weight:700}
+.acc .ag{font-size:11px;white-space:nowrap}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));box-shadow:0 -4px 18px rgba(15,23,42,.06)}
+.tabbar button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 2px;border-radius:14px;width:auto}
+.tabbar button.on{background:var(--soft);color:var(--accent);font-weight:700}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab{position:fixed;right:16px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));z-index:35;width:54px;height:54px;border-radius:50%;background:var(--accent);border:0;color:#fff;font-size:30px;line-height:1;padding:0;box-shadow:0 6px 18px rgba(37,99,235,.4)}
+.fab[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet-h h2{margin:0;font-size:17px}
+.snack{position:fixed;left:12px;right:12px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));z-index:60;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.snack:empty{display:none}
+.about{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font-size:13px}
+.about img{width:48px;height:48px;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:380px){.tv{font-size:15px}.tl{font-size:10px}}
 </style>
 </head>
 <body>
-<header class="app-head"><div class="head-in"><h1>Cash Flow Tracker</h1><div class="tools"><div class="lang"><button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">&#9790;</button></div></div></header>
-<div class="wrap">
-  <div class="setrow"><label for="curSel">Mata uang</label><select id="curSel"><option value="IDR">IDR (Rp)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="SGD">SGD (S$)</option><option value="JPY">JPY (¥)</option><option value="AUD">AUD (A$)</option><option value="GBP">GBP (£)</option><option value="MYR">MYR (RM)</option></select></div>
-  <div class="panel chartpanel">
-    <div class="ch-head">
-      <div><div class="ch-title">Ringkasan arus kas</div><div class="ch-sub" id="chartSub"></div></div>
-      <div class="legend"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div>
-    </div>
+<header class="app-head"><div class="head-in"><div class="brand"><img class="logo" alt="" src="data:image/png;base64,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"><h1>Cash Flow Tracker</h1></div><div class="tools"><div class="lang"><button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">&#9790;</button></div></div></header>
+<main class="wrap">
+
+<section class="view on" id="v-dash">
+  <div class="dash-date" id="dashDate"></div>
+  <div class="tiles">
+    <div class="tile t-blue"><div class="tt"><div class="tl">Kekayaan Bersih</div><div class="tv" id="tNW">-</div></div><div class="td" id="tNWd">&nbsp;</div></div>
+    <div class="tile t-green"><div class="tt"><div class="tl">Aset</div><div class="tv" id="tAs">-</div></div><div class="td" id="tAsd">&nbsp;</div></div>
+    <div class="tile t-red"><div class="tt"><div class="tl">Pengeluaran bulan ini</div><div class="tv" id="tEx">-</div></div><div class="td" id="tExd">&nbsp;</div></div>
+  </div>
+  <div class="panel" style="margin-top:0">
+    <div class="ch-head"><div><div class="ch-title">Kekayaan Bersih</div><div class="ch-sub" id="lineSub"></div></div>
+      <div class="seg" id="nwSeg"><button type="button" data-r="6">6B</button><button type="button" data-r="12">1T</button><button type="button" data-r="24">2T</button><button type="button" data-r="0" class="on">Semua</button></div></div>
+    <div id="lineChart"></div>
+  </div>
+  <div class="panel">
+    <div class="ch-head"><div><div class="ch-title" id="donutTitle">Pengeluaran per kategori</div><div class="ch-sub" id="donutSub"></div></div>
+      <div class="seg" id="dmSeg"><button type="button" data-dm="assets">Aset</button><button type="button" data-dm="exp" class="on">Pengeluaran</button></div></div>
+    <div id="donut"></div><div id="donutLegend"></div>
+  </div>
+  <div class="panel">
+    <div class="ch-head"><div><div class="ch-title">Ringkasan arus kas</div><div class="ch-sub" id="chartSub"></div></div>
+      <div class="legend"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div></div>
     <div id="chart"></div>
   </div>
-  <div class="chart2">
-    <div class="panel">
-      <div class="ch-title">Saldo kumulatif</div><div class="ch-sub" id="lineSub"></div>
-      <div id="lineChart"></div>
+</section>
+
+<section class="view" id="v-hist">
+  <div class="vhead"><h2>Riwayat</h2><button class="primary" type="button" id="addTxBtn">Tambah</button></div>
+  <div class="panel" style="margin-top:0">
+    <div class="grid">
+      <div><label for="month">Bulan</label><select id="month"></select></div>
+      <div><label for="ftype">Jenis</label><select id="ftype"><option value="">Semua</option><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
+      <div><label for="q">Cari</label><input id="q" placeholder="Kategori / keterangan"></div>
     </div>
-    <div class="panel">
-      <div class="ch-title">Pengeluaran per kategori</div><div class="ch-sub" id="donutSub"></div>
-      <div id="donut"></div><div id="donutLegend"></div>
+    <div class="ch-sub" id="histSum" style="margin-top:8px"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th class="num">Jumlah</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty">Belum ada transaksi.</div>
+    </div>
+    <div class="row">
+      <button class="primary" id="exp" type="button">Export Excel</button>
+      <button id="impBtn" type="button">Import Excel</button>
+      <button class="ghost" id="clr" type="button">Hapus semua</button>
+      <input type="file" id="file" accept=".xlsx,.xls" hidden>
     </div>
   </div>
-  <div class="cards">
-    <div class="card"><small>Pemasukan</small><b class="in" id="sIn">Rp0</b></div>
-    <div class="card"><small>Pengeluaran</small><b class="out" id="sOut">Rp0</b></div>
-    <div class="card"><small>Saldo</small><b id="sBal">Rp0</b><span class="note" id="sBalNote"></span></div>
-  </div>
+</section>
 
-  <div class="panel">
-    <div class="ch-head"><div><div class="ch-title">Saldo awal (Bank / E-wallet)</div><div class="ch-sub" id="accSub"></div></div></div>
-    <div id="accList"></div>
-    <form id="accF" class="accform">
-      <div class="grid">
-        <div><label for="accName">Nama akun</label><input id="accName" placeholder="Nama (BCA, GoPay, dll)" required></div>
-        <div><label for="accKind">Jenis</label><select id="accKind"><option value="bank">Bank</option><option value="ewallet">E-wallet</option><option value="cash">Tunai</option></select></div>
-        <div><label for="accAmt">Saldo (Rp)</label><input type="number" id="accAmt" step="any" inputmode="decimal" required></div>
-      </div>
-      <div class="row"><button class="primary" type="submit" id="accBtn">Tambah</button><button class="ghost" type="button" id="accCancel" hidden>Batal</button></div>
-    </form>
+<section class="view" id="v-assets">
+  <div class="vhead"><h2>Aset</h2><button class="primary" type="button" id="addAstBtn">Tambah</button></div>
+  <div class="cards3">
+    <div class="card"><small>Total nilai</small><b id="aV">-</b></div>
+    <div class="card"><small>Total modal</small><b id="aC">-</b></div>
+    <div class="card"><small>Untung/Rugi</small><b id="aG">-</b></div>
   </div>
+  <div id="assetList"></div>
+</section>
 
-  <div class="panel">
-    <div class="ch-head"><div><div class="ch-title">Transaksi berulang</div><div class="ch-sub" id="recSub"></div></div></div>
-    <div id="recList"></div>
-    <form id="recF" class="accform">
-      <div class="grid">
-        <div><label for="recType">Jenis</label><select id="recType"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
-        <div><label for="recCat">Kategori</label><input id="recCat" list="cats" placeholder="Gaji, Sewa, dll" required></div>
-        <div><label for="recAmt">Jumlah (Rp)</label><input type="number" id="recAmt" min="0.01" step="any" inputmode="decimal" required></div>
-        <div><label for="recFreq">Ulangi</label><select id="recFreq"><option value="daily">Harian</option><option value="weekly">Mingguan</option><option value="monthly" selected>Bulanan</option><option value="yearly">Tahunan</option></select></div>
-        <div><label for="recStart">Mulai</label><input type="date" id="recStart" required></div>
-        <div><label for="recEnd">Berakhir (opsional)</label><input type="date" id="recEnd"></div>
-      </div>
-      <div class="row"><div style="flex:1;min-width:160px"><label for="recNote">Keterangan (opsional)</label><input id="recNote"></div><button class="primary" type="submit">Tambah</button></div>
-    </form>
+<section class="view" id="v-report">
+  <div class="vhead"><h2>Laporan</h2></div>
+  <div class="panel" style="margin-top:0">
+    <div class="grid">
+      <div><label for="repKind">Jenis laporan</label><select id="repKind"><option value="month">Bulanan</option><option value="year">Tahunan</option></select></div>
+      <div><label for="repPeriod">Periode</label><select id="repPeriod"></select></div>
+    </div>
+    <div class="row"><button class="primary" id="repPdf" type="button">Unduh PDF</button><button id="repImg" type="button">Simpan Foto</button></div>
   </div>
+</section>
 
-  <form id="f" class="panel">
-    <h2 id="formTitle">Tambah transaksi</h2>
+<section class="view" id="v-more">
+  <div class="seg wide" id="moreSeg"><button type="button" data-more="acc" class="on">Saldo awal</button><button type="button" data-more="rec">Berulang</button><button type="button" data-more="set">Pengaturan</button></div>
+  <div id="m-acc">
+    <div class="panel" style="margin-top:0">
+      <div class="ch-head"><div><div class="ch-title">Saldo awal (Bank / E-wallet)</div><div class="ch-sub" id="accSub"></div></div></div>
+      <div id="accList"></div>
+      <form id="accF" class="accform">
+        <div class="grid">
+          <div><label for="accName">Nama akun</label><input id="accName" placeholder="Nama (BCA, GoPay, dll)" required></div>
+          <div><label for="accKind">Jenis</label><select id="accKind"><option value="bank">Bank</option><option value="ewallet">E-wallet</option><option value="cash">Tunai</option></select></div>
+          <div><label for="accAmt">Saldo (Rp)</label><input type="number" id="accAmt" step="any" inputmode="decimal" required></div>
+        </div>
+        <div class="row"><button class="primary" type="submit" id="accBtn">Tambah</button><button class="ghost" type="button" id="accCancel" hidden>Batal</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="m-rec" hidden>
+    <div class="panel" style="margin-top:0">
+      <div class="ch-head"><div><div class="ch-title">Transaksi berulang</div><div class="ch-sub" id="recSub"></div></div></div>
+      <div id="recList"></div>
+      <form id="recF" class="accform">
+        <div class="grid">
+          <div><label for="recType">Jenis</label><select id="recType"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
+          <div><label for="recCat">Kategori</label><input id="recCat" list="cats" placeholder="Gaji, Sewa, dll" required></div>
+          <div><label for="recAmt">Jumlah (Rp)</label><input type="number" id="recAmt" min="0.01" step="any" inputmode="decimal" required></div>
+          <div><label for="recFreq">Ulangi</label><select id="recFreq"><option value="daily">Harian</option><option value="weekly">Mingguan</option><option value="monthly" selected>Bulanan</option><option value="yearly">Tahunan</option></select></div>
+          <div><label for="recStart">Mulai</label><input type="date" id="recStart" required></div>
+          <div><label for="recEnd">Berakhir (opsional)</label><input type="date" id="recEnd"></div>
+        </div>
+        <div class="row"><div style="flex:1;min-width:160px"><label for="recNote">Keterangan (opsional)</label><input id="recNote"></div><button class="primary" type="submit">Tambah</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="m-set" hidden>
+    <div class="panel" style="margin-top:0">
+      <div class="setrow" style="justify-content:space-between"><label for="curSel">Mata uang</label><select id="curSel"><option value="IDR">IDR (Rp)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="SGD">SGD (S$)</option><option value="JPY">JPY (¥)</option><option value="AUD">AUD (A$)</option><option value="GBP">GBP (£)</option><option value="MYR">MYR (RM)</option></select></div>
+      <div class="about"><img id="logoAbout" alt=""><div>Cash Flow Tracker<br>Data hanya tersimpan di perangkat ini.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<button class="fab" id="fab" type="button" aria-label="Tambah transaksi">+</button>
+<nav class="tabbar">
+  <button type="button" data-tab="dash" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
+  <button type="button" data-tab="hist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button>
+  <button type="button" data-tab="assets"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg><span>Aset</span></button>
+  <button type="button" data-tab="report"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span>Laporan</span></button>
+  <button type="button" data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Menu</span></button>
+</nav>
+<div class="snack" id="msg"></div>
+
+<div class="sheet" id="sheetTx" hidden><div class="sheet-in">
+  <form id="f">
+    <div class="sheet-h"><h2 id="formTitle">Tambah transaksi</h2><button class="ghost" type="button" data-close="sheetTx" aria-label="Close">&#10005;</button></div>
     <div class="grid">
       <div><label for="date">Tanggal</label><input type="date" id="date" required></div>
       <div><label for="type">Jenis</label><select id="type"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
@@ -143,37 +257,22 @@ td button{padding:3px 8px;font-size:13px}
     </div>
     <datalist id="cats"></datalist>
   </form>
+</div></div>
 
-  <div class="panel">
+<div class="sheet" id="sheetAst" hidden><div class="sheet-in">
+  <form id="af">
+    <div class="sheet-h"><h2 id="afTitle">Tambah aset</h2><button class="ghost" type="button" data-close="sheetAst" aria-label="Close">&#10005;</button></div>
     <div class="grid">
-      <div><label for="month">Bulan</label><select id="month"></select></div>
-      <div><label for="ftype">Jenis</label><select id="ftype"><option value="">Semua</option><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
-      <div><label for="q">Cari</label><input id="q" placeholder="Kategori / keterangan"></div>
+      <div><label for="afName">Nama aset</label><input id="afName" placeholder="Nama (rumah, BBCA, Antam, dll)" required></div>
+      <div><label for="afCls">Kelas aset</label><select id="afCls"><option value="property">Properti</option><option value="stock">Saham</option><option value="gold">Emas</option><option value="fund">Reksa Dana</option><option value="other">Lainnya</option></select></div>
+      <div><label for="afCost">Modal (Rp)</label><input type="number" id="afCost" min="0" step="any" inputmode="decimal" required></div>
+      <div><label for="afVal">Nilai sekarang (Rp)</label><input type="number" id="afVal" min="0" step="any" inputmode="decimal" required></div>
+      <div><label for="afDate">Tanggal beli</label><input type="date" id="afDate"></div>
     </div>
-    <div class="row">
-      <button class="primary" id="exp" type="button">Export Excel</button>
-      <button id="impBtn" type="button">Import Excel</button>
-      <button class="ghost" id="clr" type="button">Hapus semua</button>
-      <input type="file" id="file" accept=".xlsx,.xls" hidden>
-    </div>
-    <div class="msg" id="msg"></div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th class="num">Jumlah</th><th></th></tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-      <div class="empty" id="empty">Belum ada transaksi.</div>
-    </div>
-  </div>
-  <div class="panel">
-    <div class="ch-head"><div class="ch-title">Laporan</div></div>
-    <div class="grid">
-      <div><label for="repKind">Jenis laporan</label><select id="repKind"><option value="month">Bulanan</option><option value="year">Tahunan</option></select></div>
-      <div><label for="repPeriod">Periode</label><select id="repPeriod"></select></div>
-    </div>
-    <div class="row"><button class="primary" id="repPdf" type="button">Unduh PDF</button><button id="repImg" type="button">Simpan Foto</button></div>
-  </div>
-</div>
+    <div class="row"><div style="flex:1;min-width:160px"><label for="afNote">Keterangan (opsional)</label><input id="afNote"></div><button class="primary" type="submit" id="afBtn">Simpan</button></div>
+  </form>
+</div></div>
+
 <script src="xlsx.full.min.js"></script>
 <script src="app.js"></script>
 </body>
